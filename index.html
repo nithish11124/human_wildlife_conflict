@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Detection Login</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: "Poppins", sans-serif;
+      background: url("https://images.unsplash.com/photo-1507041957456-9c397ce39c97?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1974") no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .credit {
+      font-size: 0.9em;
+      margin-top: 50px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .credit a {
+      color: #00ffcc;
+      text-decoration: none;
+    }
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    .login-container {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 15px;
+      padding: 40px 50px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      animation: glow 4s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #4fa3f7, 0 0 20px #4fa3f7, 0 0 30px #4fa3f7; }
+      to   { box-shadow: 0 0 20px #00ffcc, 0 0 40px #00ffcc, 0 0 60px #00ffcc; }
+    }
+    h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin: 10px 0;
+      outline: none;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #00ffcc;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #4fa3f7;
+      color: #fff;
+    }
+    .error {
+      color: #ffdddd;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="login-container">
+    <h2>🔍 Login to Detection System</h2>
+    <input type="text" id="username" placeholder="Enter Username" required>
+    <input type="password" id="password" placeholder="Enter Password" required>
+    <button onclick="handleLogin()">Login</button>
+    <div class="error" id="error-msg">Invalid username or password.</div>
+    <p class="credit">A product of Batch 5</p>
+  </div>
+
+  <script>
+    function handleLogin() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorMsg = document.getElementById('error-msg');
+
+      if (username === 'abcd' && password === '1234') {
+        errorMsg.style.display = 'none';
+        window.location.href = 'https://www.google.com';
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    // Allow pressing Enter to submit
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleLogin();
+    });
+  </script>
+</body>
+</html>
